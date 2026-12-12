@@ -2020,6 +2020,15 @@ DEVICE_MAPPING = {
                     "command": {"follow_body_sense_enable": 1},
                     "rationale": ["off", "on"],
                 },
+                "room_heating": {
+                    "attribute": "stop_warm",
+                    "device_class": SwitchDeviceClass.SWITCH,
+                    "translation_key": "room_heating",
+                    "rationale": ["off", "on"],
+                    "icon": "mdi:floor-heating",
+                    "command_on": {"water_model_power": "on"},
+                    "condition": {"eq": ["has_stop_warm", 1]},
+                },
             },
         }
     },

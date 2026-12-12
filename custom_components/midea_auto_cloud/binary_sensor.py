@@ -10,6 +10,7 @@ from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity import EntityCategory
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
+from .floor_heating import async_add_floor_heating_binary_sensors
 from .midea_entity import MideaEntity
 from .platform_setup import async_setup_platform_entities
 
@@ -36,6 +37,9 @@ async def async_setup_entry(
             coordinator, device, manufacturer, rationale, entity_key, ecfg
         ),
         per_device_hook=_per_device_hook,
+    )
+    await async_add_floor_heating_binary_sensors(
+        hass, config_entry, async_add_entities
     )
 
 

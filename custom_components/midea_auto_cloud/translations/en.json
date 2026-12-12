@@ -203,6 +203,9 @@
       }
     },
     "binary_sensor": {
+      "floor_heating_fault": {
+        "name": "Floor Heating / Outdoor Unit Fault"
+      },
       "device_status": {
         "name": "Device Status"
       },
@@ -1934,6 +1937,21 @@
       }
     },
     "sensor": {
+      "floor_heating_current_water_temperature": {
+        "name": "Current Water Temperature"
+      },
+      "floor_heating_return_water_temperature": {
+        "name": "Return Water Temperature"
+      },
+      "floor_heating_secondary_water_temperature": {
+        "name": "Secondary Supply Water Temperature"
+      },
+      "floor_heating_temperature_delta": {
+        "name": "Supply-Return Temperature Delta"
+      },
+      "floor_heating_outdoor_mode": {
+        "name": "Outdoor Unit Running Mode"
+      },
       "current_water_temperature": {
         "name": "Current Water Temperature"
       },
@@ -3349,6 +3367,9 @@
       }
     },
     "number": {
+      "floor_heating_target_water_temperature": {
+        "name": "Water Temperature Setpoint"
+      },
       "voice_level": {
         "name": "Voice Level"
       },
@@ -3633,6 +3654,24 @@
       }
     },
     "switch": {
+      "floor_heating_power": {
+        "name": "Power"
+      },
+      "floor_heating_auto_water": {
+        "name": "Automatic Water Temperature"
+      },
+      "floor_heating_aux_heat": {
+        "name": "Electric Auxiliary Heat"
+      },
+      "floor_heating_energy_save": {
+        "name": "Energy Saving"
+      },
+      "floor_heating_go_out": {
+        "name": "Away Mode"
+      },
+      "room_heating": {
+        "name": "Room Heating"
+      },
       "efficient": {
         "name": "Low Power Insulation"
       },

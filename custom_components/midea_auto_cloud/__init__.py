@@ -35,6 +35,7 @@ from .core.device import MiedaDevice
 from .data_coordinator import MideaDataUpdateCoordinator
 from .core.cloud import get_midea_cloud
 from .core import session_store
+from .floor_heating import create_shared_floor_heating_coordinator
 from .const import (
     DOMAIN,
     DEVICES,
@@ -704,6 +705,22 @@ async def async_setup_entry(hass: HomeAssistant, config_entry: ConfigEntry):
                         except Exception as e:
                             MideaLogger.error(f"Init device failed: {appliance_code}, error: {e}")
                     # break
+                floor_heating_coordinator = (
+                    create_shared_floor_heating_coordinator(
+                        hass,
+                        config_entry,
+                        bucket,
+                        cloud,
+                    )
+                )
+                if floor_heating_coordinator:
+                    bucket["floor_heating_coordinator"] = (
+                        floor_heating_coordinator
+                    )
+                    hass.async_create_task(
+                        floor_heating_coordinator.async_config_entry_first_refresh()
+                    )
+
                 hass.data[DOMAIN]["accounts"][config_entry.entry_id] = bucket
 
         except Exception as e:

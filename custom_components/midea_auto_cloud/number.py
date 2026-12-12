@@ -8,6 +8,7 @@ from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.helpers.restore_state import RestoreEntity
 
 from .core.logger import MideaLogger
+from .floor_heating import async_add_floor_heating_numbers
 from .midea_entity import MideaEntity
 from .platform_setup import async_setup_platform_entities
 
@@ -26,6 +27,9 @@ async def async_setup_entry(
         lambda coordinator, device, manufacturer, rationale, entity_key, ecfg: MideaNumberEntity(
             coordinator, device, manufacturer, rationale, entity_key, ecfg
         ),
+    )
+    await async_add_floor_heating_numbers(
+        hass, config_entry, async_add_entities
     )
 
 

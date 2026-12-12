@@ -203,6 +203,9 @@
       }
     },
     "binary_sensor": {
+      "floor_heating_fault": {
+        "name": "地暖/外机故障"
+      },
       "device_status": {
         "name": "设备状态"
       },
@@ -2209,6 +2212,21 @@
       }
     },
     "sensor": {
+      "floor_heating_current_water_temperature": {
+        "name": "当前水温"
+      },
+      "floor_heating_return_water_temperature": {
+        "name": "回水温度"
+      },
+      "floor_heating_secondary_water_temperature": {
+        "name": "第二出水温度"
+      },
+      "floor_heating_temperature_delta": {
+        "name": "供回水温差"
+      },
+      "floor_heating_outdoor_mode": {
+        "name": "外机运行模式"
+      },
       "indoor_humidity": {
         "name": "室内湿度"
       },
@@ -3712,6 +3730,9 @@
       }
     },
     "number": {
+      "floor_heating_target_water_temperature": {
+        "name": "水温设置"
+      },
       "voice_level": {
         "name": "语音音量"
       },
@@ -3993,6 +4014,24 @@
       }
     },
     "switch": {
+      "floor_heating_power": {
+        "name": "总开关"
+      },
+      "floor_heating_auto_water": {
+        "name": "自动水温"
+      },
+      "floor_heating_aux_heat": {
+        "name": "电辅热"
+      },
+      "floor_heating_energy_save": {
+        "name": "节能"
+      },
+      "floor_heating_go_out": {
+        "name": "外出"
+      },
+      "room_heating": {
+        "name": "本房间采暖"
+      },
       "efficient": {
         "name": "低耗保温"
       },
